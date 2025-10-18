@@ -2,15 +2,28 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\GenreModel;
+use Illuminate\Http\Request;
+use App\Models\Genre;
 
 class GenreController extends Controller
 {
+    // GET - Tampilkan semua genre
     public function index()
     {
-        $genreModel = new GenreModel();
-        $data = $genreModel->getAllGenres();
+        $genres = Genre::all();
+        return response()->json($genres);
+    }
 
-        return view('genre', ['genres' => $data]);
+    // POST - Tambahkan genre baru
+    public function store(Request $request)
+    {
+        $genre = Genre::create([
+            'name' => $request->name,
+        ]);
+
+        return response()->json([
+            'message' => 'Genre berhasil ditambahkan!',
+            'data' => $genre
+        ]);
     }
 }

@@ -2,15 +2,28 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\AuthorModel;
+use Illuminate\Http\Request;
+use App\Models\Author;
 
 class AuthorController extends Controller
 {
+    // GET - Tampilkan semua author
     public function index()
     {
-        $authorModel = new AuthorModel();
-        $data = $authorModel->getAllAuthors();
+        $authors = Author::all();
+        return response()->json($authors);
+    }
 
-        return view('author', ['authors' => $data]);
+    // POST - Tambahkan author baru
+    public function store(Request $request)
+    {
+        $author = Author::create([
+            'name' => $request->name,
+        ]);
+
+        return response()->json([
+            'message' => 'Author berhasil ditambahkan!',
+            'data' => $author
+        ]);
     }
 }
